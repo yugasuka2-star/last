@@ -1,134 +1,117 @@
 --[[
     ================================================================
-    VYE KEY SYSTEM v3.0 - ADVANCED DARK GLASSMORPHISM [MOBILE]
-    [FIXED TEXT-WRAP & ESTHETIC RE-DESIGN]
+    VYE KEY SYSTEM v4.0 PREMIUM [FIXED RENDER]
     ================================================================
 --]]
 local _vye_key = "\83\85\66\50\71\69\77\73\78\73"
 local _vye_discord = "\104\116\116\112\115\58\47\47\100\105\115\99\111\114\100\46\103\103\47\72\88\122\86\80\119\113\56\57"
 
 local player = game:GetService("Players").LocalPlayer
-while not player do task.wait(0.5) player = game:GetService("Players").LocalPlayer end
+local playerGui = player:WaitForChild("PlayerGui")
 
-local playerGui = player:WaitForChild("PlayerGui", 10)
-if not playerGui then return end
-
-if playerGui:FindFirstChild("VyeKeySystemGui") then
-    playerGui:FindFirstChild("VyeKeySystemGui"):Destroy()
+-- Iwas-duplicate GUI
+if playerGui:FindFirstChild("VyePremiumGUI") then
+    playerGui.VyePremiumGUI:Destroy()
 end
 
-local c = Instance.new("ScreenGui")
-c.Name = "VyeKeySystemGui"
-c.ResetOnSpawn = false
-c.Parent = playerGui
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "VyePremiumGUI"
+ScreenGui.Parent = playerGui
+ScreenGui.ResetOnSpawn = false
 
--- MAIN GLASS FRAME
-local d = Instance.new("Frame")
-d.Parent = c
-d.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
-d.BackgroundTransparency = 0.05 -- Konting silip/glass effect
-d.Position = UDim2.new(0.5,-135,0.5,-115) -- Inayos ang posisyon/laki
-d.Size = UDim2.new(0,270,0,230) -- Nilakihan para sa text wrap
-d.Active = true
-d.Draggable = true
-Instance.new("UICorner", d).CornerRadius = UDim.new(0, 10) -- Rounded corners
+-- MAIN FRAME (Neon Border Style)
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
+MainFrame.Position = UDim2.new(0.5, -140, 0.5, -100)
+MainFrame.Size = UDim2.new(0, 280, 0, 200)
+MainFrame.Active = true
+MainFrame.Draggable = true
 
--- Gradient for Frame
-local frameGradient = Instance.new("UIGradient", d)
-frameGradient.Color = ColorSequence.new({
-    ColorSequenceKeypoint.new(0, Color3.fromRGB(20, 20, 20)),
-    ColorSequenceKeypoint.new(1, Color3.fromRGB(10, 10, 10))
-})
+local Corner = Instance.new("UICorner", MainFrame)
+Corner.CornerRadius = UDim.new(0, 12)
 
--- UI Stroke (Borderline)
-local stroke = Instance.new("UIStroke", d)
-stroke.Color = Color3.fromRGB(50, 50, 50)
-stroke.Thickness = 1
-stroke.Transparency = 0.5
+-- NEON BORDER (Ito yung nagbibigay ng glow effect)
+local UIStroke = Instance.new("UIStroke", MainFrame)
+UIStroke.Color = Color3.fromRGB(0, 255, 255) -- Cyan Glow
+UIStroke.Thickness = 2
+UIStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 
--- TITLE BAR
-local e = Instance.new("TextLabel")
-e.Parent = d
-e.Size = UDim2.new(1,0,0,38)
-e.Text = "VYE KEY SYSTEM"
-e.TextColor3 = Color3.fromRGB(240, 240, 240)
-e.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
-e.Font = Enum.Font.SourceSansBold
-e.TextSize = 18
-e.ZIndex = 2
-Instance.new("UICorner", e).CornerRadius = UDim.new(0, 8) -- Top corners rounded
+-- TITLE
+local Title = Instance.new("TextLabel")
+Title.Parent = MainFrame
+Title.Size = UDim2.new(1, 0, 0, 40)
+Title.BackgroundTransparency = 1
+Title.Text = "VYE KEY SYSTEM v4.0 PREMIUM"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 16
 
--- WARNING TEXT (FIXED WRAP & LAKI)
-local i = Instance.new("TextLabel")
-i.Parent = d
-i.Size = UDim2.new(0.92,0,0.3,0) -- Mas malaki para sa wrap
-i.Position = UDim2.new(0.04,0,0.22,0)
-i.Text = "⚠️ REQUIRED: You MUST join our Discord server to get the working key!"
-i.TextColor3 = Color3.fromRGB(255, 65, 65) -- Mas matingkad na pula
-i.TextWrapped = true
-i.TextSize = 14
-i.BackgroundTransparency = 1
-i.Font = Enum.Font.SourceSans -- Soft font weight
+-- WARNING TEXT
+local Warning = Instance.new("TextLabel")
+Warning.Parent = MainFrame
+Warning.Size = UDim2.new(0.9, 0, 0.25, 0)
+Warning.Position = UDim2.new(0.05, 0, 0.25, 0)
+Warning.BackgroundTransparency = 1
+Warning.Text = "⚠️ CRITICAL: Discord join required to activate!"
+Warning.TextColor3 = Color3.fromRGB(255, 80, 80)
+Warning.TextWrapped = true
+Warning.Font = Enum.Font.GothamSemibold
+Warning.TextSize = 13
 
--- TEXT INPUT (Placeholder handled by code)
-local f = Instance.new("TextBox")
-f.Parent = d
-f.Position = UDim2.new(0.1,0,0.55,0)
-f.Size = UDim2.new(0.8,0,0.18,0)
-f.Text = "" -- Clean start
-f.PlaceholderText = "Paste the key here..."
-f.TextColor3 = Color3.fromRGB(255, 255, 255)
-f.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
-f.TextSize = 15
-f.Font = Enum.Font.SourceSans
-Instance.new("UICorner", f).CornerRadius = UDim.new(0, 6)
+-- TEXTBOX (Modern Secure Look)
+local InputBox = Instance.new("TextBox")
+InputBox.Parent = MainFrame
+InputBox.Position = UDim2.new(0.1, 0, 0.55, 0)
+InputBox.Size = UDim2.new(0.8, 0, 0.15, 0)
+InputBox.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+InputBox.BackgroundTransparency = 0.9
+InputBox.Text = ""
+InputBox.PlaceholderText = "Enter Key [Secure]..."
+InputBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+InputBox.TextSize = 14
+Instance.new("UICorner", InputBox).CornerRadius = UDim.new(0, 5)
 
--- CHECK KEY BUTTON (Rounded corners & gradient)
-local g = Instance.new("TextButton")
-g.Parent = d
-g.Position = UDim2.new(0.08,0,0.78,0)
-g.Size = UDim2.new(0.38,0,0.18,0)
-g.Text = "CHECK KEY"
-g.BackgroundColor3 = Color3.fromRGB(0, 150, 0) -- Mas deep green
-g.TextColor3 = Color3.fromRGB(255, 255, 255)
-g.Font = Enum.Font.SourceSansBold
-g.TextSize = 15
-Instance.new("UICorner", g).CornerRadius = UDim.new(0, 6)
+-- CHECK BUTTON
+local CheckBtn = Instance.new("TextButton")
+CheckBtn.Parent = MainFrame
+CheckBtn.Position = UDim2.new(0.08, 0, 0.78, 0)
+CheckBtn.Size = UDim2.new(0.4, 0, 0.15, 0)
+CheckBtn.BackgroundColor3 = Color3.fromRGB(0, 255, 100)
+CheckBtn.Text = "CHECK KEY"
+CheckBtn.Font = Enum.Font.GothamBold
+CheckBtn.TextSize = 12
+Instance.new("UICorner", CheckBtn).CornerRadius = UDim.new(0, 6)
 
--- GET KEY BUTTON (Rounded corners & gradient)
-local h = Instance.new("TextButton")
-h.Parent = d
-h.Position = UDim2.new(0.54,0,0.78,0)
-h.Size = UDim2.new(0.38,0,0.18,0)
-h.Text = "🌐 GET KEY"
-h.BackgroundColor3 = Color3.fromRGB(66, 133, 244) -- Google blue
-h.TextColor3 = Color3.fromRGB(255, 255, 255)
-h.Font = Enum.Font.SourceSansBold
-h.TextSize = 15
-Instance.new("UICorner", h).CornerRadius = UDim.new(0, 6)
+-- GET BUTTON
+local GetBtn = Instance.new("TextButton")
+GetBtn.Parent = MainFrame
+GetBtn.Position = UDim2.new(0.52, 0, 0.78, 0)
+GetBtn.Size = UDim2.new(0.4, 0, 0.15, 0)
+GetBtn.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+GetBtn.Text = "GET KEY"
+GetBtn.Font = Enum.Font.GothamBold
+GetBtn.TextSize = 12
+Instance.new("UICorner", GetBtn).CornerRadius = UDim.new(0, 6)
 
--- BUTTON INTERACTIONS (Clean & Functional)
-local setclip = setclipboard or toclipboard or set_clipboard or print
-h.MouseButton1Click:Connect(function()
+-- LOGIC
+local setclip = setclipboard or toclipboard or print
+GetBtn.MouseButton1Click:Connect(function()
     pcall(function() setclip(_vye_discord) end)
-    h.Text = "LINK COPIED!"
-    i.Text = "✅ Link copied! Open Discord and join to get the key!"
-    i.TextColor3 = Color3.fromRGB(85, 255, 85)
-    task.wait(3)
-    h.Text = "🌐 GET KEY"
+    GetBtn.Text = "COPIED!"
+    task.wait(2)
+    GetBtn.Text = "GET KEY"
 end)
 
-g.MouseButton1Click:Connect(function()
-    if f.Text == _vye_key then 
-        g.Text = "SUCCESS!"
+CheckBtn.MouseButton1Click:Connect(function()
+    if InputBox.Text == _vye_key then
+        CheckBtn.Text = "SUCCESS!"
         task.wait(1)
-        c:Destroy()
-        print("VYE Main Script Activated!")
-    else 
-        g.Text = "INVALID KEY!"
-        i.Text = "❌ Wrong Key! Get the updated key inside our Discord channel."
-        i.TextColor3 = Color3.fromRGB(255, 65, 65)
-        task.wait(2.5)
-        g.Text = "CHECK KEY"
-    end 
+        ScreenGui:Destroy()
+    else
+        CheckBtn.Text = "WRONG KEY!"
+        task.wait(2)
+        CheckBtn.Text = "CHECK KEY"
+    end
 end)
